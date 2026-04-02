@@ -1,7 +1,7 @@
 import React from 'react';
-import { FaStore, FaUser, FaSignOutAlt } from 'react-icons/fa';
+import { FaStore, FaUser, FaSignOutAlt, FaTachometerAlt, FaClipboardList } from 'react-icons/fa';
 
-const Navbar = ({ isLoggedIn, onLoginClick, onRegisterClick, onLogout, setActiveTab, activeTab }) => {
+const Navbar = ({ isLoggedIn, userRole, onLoginClick, onRegisterClick, onLogout, setActiveTab, activeTab }) => {
   return (
     <nav
       style={{
@@ -70,6 +70,46 @@ const Navbar = ({ isLoggedIn, onLoginClick, onRegisterClick, onLogout, setActive
           >
             Browse Shops
           </button>
+
+          {isLoggedIn && (
+            <button
+              onClick={() => setActiveTab('orders')}
+              style={{
+                padding: '8px 16px',
+                background: activeTab === 'orders' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
+                color: activeTab === 'orders' ? 'white' : '#333',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontWeight: '500',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}
+            >
+              <FaClipboardList /> Orders
+            </button>
+          )}
+
+          {isLoggedIn && userRole === 'shopowner' && (
+            <button
+              onClick={() => setActiveTab('dashboard')}
+              style={{
+                padding: '8px 16px',
+                background: activeTab === 'dashboard' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
+                color: activeTab === 'dashboard' ? 'white' : '#333',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontWeight: '500',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}
+            >
+              <FaTachometerAlt /> Dashboard
+            </button>
+          )}
 
           {!isLoggedIn ? (
             <div style={{ display: 'flex', gap: '10px' }}>

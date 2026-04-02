@@ -5,6 +5,9 @@ import ShopCard from './components/ShopCard';
 import Footer from './components/Footer';
 import LoginModal from './components/LoginModal';
 import RegisterModal from './components/RegisterModal';
+import ShopOwnerDashboard from './components/ShopOwnerDashboard';
+import AdminDashboard from './components/AdminDashboard';
+import OrderHistory from './components/OrderHistory';
 import './styles/App.css';
 import bakeryImage from './styles/images/bakery.jpg';
 import groceryImage from './styles/images/grocery.jpg';
@@ -16,8 +19,10 @@ const App = () => {
   const [userRole, setUserRole] = useState('customer');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('browse');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [orders] = useState([]);
 
   const categories = ['all', 'Bakery', 'Groceries', 'Electronics', 'Health', 'Restaurants', 'Clothing'];
 
@@ -65,42 +70,52 @@ const App = () => {
         onLoginClick={() => setIsLoginOpen(true)}
         onRegisterClick={() => setIsRegisterOpen(true)}
         onLogout={handleLogout}
-        setActiveTab={() => {}}
-        activeTab="browse"
+        setActiveTab={setActiveTab}
+        activeTab={activeTab}
       />
 
-      <HeroSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      {activeTab === 'browse' && (
+        <>
+          <HeroSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
-        <div style={{ marginBottom: '40px', overflowX: 'auto', whiteSpace: 'nowrap', paddingBottom: '10px' }}>
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              style={{
-                padding: '10px 24px',
-                margin: '0 8px',
-                borderRadius: '30px',
-                border: selectedCategory === cat ? 'none' : '1px solid rgba(255,255,255,0.3)',
-                background: selectedCategory === cat ? 'white' : 'rgba(255,255,255,0.1)',
-                color: selectedCategory === cat ? '#667eea' : 'white',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                backdropFilter: 'blur(10px)'
-              }}
-            >
-              {cat.charAt(0).toUpperCase() + cat.slice(1)}
-            </button>
-          ))}
-        </div>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 20px' }}>
+            <div style={{ marginBottom: '40px', overflowX: 'auto', whiteSpace: 'nowrap', paddingBottom: '10px' }}>
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  style={{
+                    padding: '10px 24px',
+                    margin: '0 8px',
+                    borderRadius: '30px',
+                    border: selectedCategory === cat ? 'none' : '1px solid rgba(255,255,255,0.3)',
+                    background: selectedCategory === cat ? 'white' : 'rgba(255,255,255,0.1)',
+                    color: selectedCategory === cat ? '#667eea' : 'white',
+                    fontWeight: '600',
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease',
+                    backdropFilter: 'blur(10px)'
+                  }}
+                >
+                  {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                </button>
+              ))}
+            </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '30px', padding: '20px 0' }}>
-          {filteredShops.map((shop) => (
-            <ShopCard key={shop.id} shop={shop} />
-          ))}
-        </div>
-      </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', gap: '30px', padding: '20px 0' }}>
+              {filteredShops.map((shop) => (
+                <ShopCard key={shop.id} shop={shop} />
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+
+      {activeTab === 'orders' && isLoggedIn && <OrderHistory orders={orders} />}
+
+      {activeTab === 'dashboard' && userRole === 'shopowner' && <ShopOwnerDashboard />}
+
+      {activeTab === 'admin' && userRole === 'admin' && <AdminDashboard shops={shops} orders={orders} />}
 
       <Footer />
 
