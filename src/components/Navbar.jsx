@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaStore, FaUser, FaSignOutAlt } from 'react-icons/fa';
 
-const Navbar = ({ isLoggedIn, onLoginClick, onLogout, setActiveTab, activeTab }) => {
+const Navbar = ({ isLoggedIn, onLoginClick, onRegisterClick, onLogout, setActiveTab, activeTab }) => {
   return (
     <nav
       style={{
@@ -72,20 +72,36 @@ const Navbar = ({ isLoggedIn, onLoginClick, onLogout, setActiveTab, activeTab })
           </button>
 
           {!isLoggedIn ? (
-            <button
-              onClick={onLoginClick}
-              style={{
-                padding: '10px 24px',
-                background: 'transparent',
-                border: '2px solid #667eea',
-                borderRadius: '10px',
-                color: '#667eea',
-                fontWeight: '600',
-                cursor: 'pointer'
-              }}
-            >
-              Login
-            </button>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <button
+                onClick={onLoginClick}
+                style={{
+                  padding: '10px 24px',
+                  background: 'transparent',
+                  border: '2px solid #667eea',
+                  borderRadius: '10px',
+                  color: '#667eea',
+                  fontWeight: '600',
+                  cursor: 'pointer'
+                }}
+              >
+                Login
+              </button>
+              <button
+                onClick={onRegisterClick}
+                style={{
+                  padding: '10px 24px',
+                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  border: 'none',
+                  borderRadius: '10px',
+                  color: 'white',
+                  fontWeight: '600',
+                  cursor: 'pointer'
+                }}
+              >
+                Register
+              </button>
+            </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

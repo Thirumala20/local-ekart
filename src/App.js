@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection';
 import ShopCard from './components/ShopCard';
 import Footer from './components/Footer';
 import LoginModal from './components/LoginModal';
+import RegisterModal from './components/RegisterModal';
 import './styles/App.css';
 import bakeryImage from './styles/images/bakery.jpg';
 import groceryImage from './styles/images/grocery.jpg';
@@ -14,6 +15,7 @@ const App = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userRole, setUserRole] = useState('customer');
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -49,12 +51,19 @@ const App = () => {
     setUserRole('customer');
   };
 
+  const handleRegister = (userData) => {
+    setIsLoggedIn(true);
+    setUserRole(userData.role);
+    setIsRegisterOpen(false);
+  };
+
   return (
     <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
       <Navbar
         isLoggedIn={isLoggedIn}
         userRole={userRole}
         onLoginClick={() => setIsLoginOpen(true)}
+        onRegisterClick={() => setIsRegisterOpen(true)}
         onLogout={handleLogout}
         setActiveTab={() => {}}
         activeTab="browse"
@@ -99,7 +108,20 @@ const App = () => {
         isOpen={isLoginOpen}
         onClose={() => setIsLoginOpen(false)}
         onLogin={handleLogin}
-        onSwitchToRegister={() => {}}
+        onSwitchToRegister={() => {
+          setIsLoginOpen(false);
+          setIsRegisterOpen(true);
+        }}
+      />
+
+      <RegisterModal
+        isOpen={isRegisterOpen}
+        onClose={() => setIsRegisterOpen(false)}
+        onRegister={handleRegister}
+        onSwitchToLogin={() => {
+          setIsRegisterOpen(false);
+          setIsLoginOpen(true);
+        }}
       />
     </div>
   );
