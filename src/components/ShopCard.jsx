@@ -1,72 +1,59 @@
 import React, { useState } from 'react';
-import { FaStar, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
+import { FaStar, FaMapMarkerAlt, FaClock, FaShoppingCart } from 'react-icons/fa';
 import defaultShopImage from '../styles/images/default-shop.jpg';
 
-const ShopCard = ({ shop }) => {
+const ShopCard = ({ shop, onAddToCart }) => {
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [showProducts, setShowProducts] = useState(false);
   const [imageSrc, setImageSrc] = useState(shop.image || defaultShopImage);
 
   return (
-    <div
-      className="shop-card"
-      style={{
-        background: 'white',
-        borderRadius: '20px',
-        overflow: 'hidden',
-        boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
-        transition: 'all 0.3s ease',
-        cursor: 'pointer'
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateY(-10px)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-      }}
+    <div className="shop-card" style={{
+      background: 'white',
+      borderRadius: '20px',
+      overflow: 'hidden',
+      boxShadow: '0 10px 30px rgba(0,0,0,0.1)',
+      transition: 'all 0.3s ease',
+      cursor: 'pointer'
+    }}
+    onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-10px)'}
+    onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
     >
       <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
-        <img
-          src={imageSrc}
+        <img 
+          src={imageSrc} 
           alt={shop.name}
           style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
           onError={() => setImageSrc(defaultShopImage)}
-          onMouseEnter={(e) => {
-            e.target.style.transform = 'scale(1.1)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = 'scale(1)';
-          }}
+          onMouseEnter={(e) => e.target.style.transform = 'scale(1.1)'}
+          onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
         />
-        <div
-          style={{
-            position: 'absolute',
-            top: '15px',
-            right: '15px',
-            background: 'rgba(0,0,0,0.7)',
-            padding: '5px 10px',
-            borderRadius: '20px',
-            color: 'white',
-            fontSize: '12px',
-            fontWeight: '600'
-          }}
-        >
+        <div style={{
+          position: 'absolute',
+          top: '15px',
+          right: '15px',
+          background: 'rgba(0,0,0,0.7)',
+          padding: '5px 10px',
+          borderRadius: '20px',
+          color: 'white',
+          fontSize: '12px',
+          fontWeight: '600'
+        }}>
           {shop.distance} km away
         </div>
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '15px',
-            left: '15px',
-            background: 'rgba(0,0,0,0.7)',
-            padding: '5px 10px',
-            borderRadius: '20px',
-            color: 'white',
-            fontSize: '12px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '5px'
-          }}
-        >
+        <div style={{
+          position: 'absolute',
+          bottom: '15px',
+          left: '15px',
+          background: 'rgba(0,0,0,0.7)',
+          padding: '5px 10px',
+          borderRadius: '20px',
+          color: 'white',
+          fontSize: '12px',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '5px'
+        }}>
           <FaStar style={{ color: '#FFD700' }} /> {shop.rating}
         </div>
       </div>
@@ -74,7 +61,7 @@ const ShopCard = ({ shop }) => {
       <div style={{ padding: '20px' }}>
         <h3 style={{ fontSize: '20px', marginBottom: '8px', color: '#333' }}>{shop.name}</h3>
         <p style={{ color: '#666', marginBottom: '12px', fontSize: '14px' }}>{shop.category}</p>
-
+        
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '15px', fontSize: '13px', color: '#888' }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
             <FaMapMarkerAlt /> {shop.address}
@@ -97,41 +84,48 @@ const ShopCard = ({ shop }) => {
             cursor: 'pointer',
             transition: 'transform 0.3s ease'
           }}
-          onMouseEnter={(e) => {
-            e.target.style.transform = 'scale(1.02)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = 'scale(1)';
-          }}
+          onMouseEnter={(e) => e.target.style.transform = 'scale(1.02)'}
+          onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
         >
           {showProducts ? 'Hide Products' : 'View Products'} ({shop.products.length})
         </button>
 
         {showProducts && (
           <div style={{ marginTop: '15px' }}>
-            {shop.products.map((product) => (
-              <div
-                key={product.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '12px',
-                  borderBottom: '1px solid #eee',
-                  transition: 'background 0.3s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#f9f9f9';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'transparent';
-                }}
+            {shop.products.map(product => (
+              <div key={product.id} style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                padding: '12px',
+                borderBottom: '1px solid #eee',
+                transition: 'background 0.3s ease'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.background = '#f9f9f9'}
+              onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
               >
                 <div>
                   <h4 style={{ fontSize: '14px', marginBottom: '4px' }}>{product.name}</h4>
                   <p style={{ color: '#667eea', fontWeight: 'bold' }}>£{product.price}</p>
                   <p style={{ fontSize: '12px', color: '#888' }}>Stock: {product.stock}</p>
                 </div>
+                <button
+                  onClick={() => onAddToCart(product, shop.id, shop.name)}
+                  style={{
+                    padding: '8px 16px',
+                    background: '#4CAF50',
+                    border: 'none',
+                    borderRadius: '8px',
+                    color: 'white',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    fontSize: '12px'
+                  }}
+                >
+                  <FaShoppingCart /> Add
+                </button>
               </div>
             ))}
           </div>
