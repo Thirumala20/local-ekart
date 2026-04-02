@@ -1,7 +1,7 @@
 import React from 'react';
-import { FaStore } from 'react-icons/fa';
+import { FaStore, FaUser, FaSignOutAlt } from 'react-icons/fa';
 
-const Navbar = ({ setActiveTab, activeTab }) => {
+const Navbar = ({ isLoggedIn, onLoginClick, onLogout, setActiveTab, activeTab }) => {
   return (
     <nav
       style={{
@@ -54,21 +54,75 @@ const Navbar = ({ setActiveTab, activeTab }) => {
           </span>
         </div>
 
-        <button
-          onClick={() => setActiveTab('browse')}
-          style={{
-            padding: '8px 16px',
-            background: activeTab === 'browse' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
-            color: activeTab === 'browse' ? 'white' : '#333',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: 'pointer',
-            fontWeight: '500',
-            transition: 'all 0.3s ease'
-          }}
-        >
-          Browse Shops
-        </button>
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+          <button
+            onClick={() => setActiveTab('browse')}
+            style={{
+              padding: '8px 16px',
+              background: activeTab === 'browse' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
+              color: activeTab === 'browse' ? 'white' : '#333',
+              border: 'none',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              fontWeight: '500',
+              transition: 'all 0.3s ease'
+            }}
+          >
+            Browse Shops
+          </button>
+
+          {!isLoggedIn ? (
+            <button
+              onClick={onLoginClick}
+              style={{
+                padding: '10px 24px',
+                background: 'transparent',
+                border: '2px solid #667eea',
+                borderRadius: '10px',
+                color: '#667eea',
+                fontWeight: '600',
+                cursor: 'pointer'
+              }}
+            >
+              Login
+            </button>
+          ) : (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div
+                  style={{
+                    width: '35px',
+                    height: '35px',
+                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <FaUser style={{ color: 'white', fontSize: '16px' }} />
+                </div>
+                <span style={{ fontWeight: '500' }}>Guest User</span>
+              </div>
+              <button
+                onClick={onLogout}
+                style={{
+                  padding: '8px 16px',
+                  background: '#ff4757',
+                  border: 'none',
+                  borderRadius: '8px',
+                  color: 'white',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px'
+                }}
+              >
+                <FaSignOutAlt /> Logout
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </nav>
   );

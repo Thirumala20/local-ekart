@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import ShopCard from './components/ShopCard';
 import Footer from './components/Footer';
+import LoginModal from './components/LoginModal';
 import './styles/App.css';
 import bakeryImage from './styles/images/bakery.jpg';
 import groceryImage from './styles/images/grocery.jpg';
@@ -10,6 +11,9 @@ import electronicsImage from './styles/images/electronics.jpg';
 import defaultShopImage from './styles/images/default-shop.jpg';
 
 const App = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userRole, setUserRole] = useState('customer');
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -34,9 +38,27 @@ const App = () => {
     return matchesCategory && matchesSearch;
   });
 
+  const handleLogin = (email, password, role) => {
+    setIsLoggedIn(true);
+    setUserRole(role);
+    setIsLoginOpen(false);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setUserRole('customer');
+  };
+
   return (
     <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' }}>
-      <Navbar setActiveTab={() => {}} activeTab="browse" />
+      <Navbar
+        isLoggedIn={isLoggedIn}
+        userRole={userRole}
+        onLoginClick={() => setIsLoginOpen(true)}
+        onLogout={handleLogout}
+        setActiveTab={() => {}}
+        activeTab="browse"
+      />
 
       <HeroSection searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
@@ -72,6 +94,13 @@ const App = () => {
       </div>
 
       <Footer />
+
+      <LoginModal
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+        onLogin={handleLogin}
+        onSwitchToRegister={() => {}}
+      />
     </div>
   );
 };
