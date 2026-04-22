@@ -1,7 +1,21 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaSearch, FaMapMarkerAlt } from 'react-icons/fa';
 
 const HeroSection = ({ searchQuery, setSearchQuery }) => {
+  const [localQuery, setLocalQuery] = useState(searchQuery);
+
+  useEffect(() => {
+    setLocalQuery(searchQuery);
+  }, [searchQuery]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setSearchQuery(localQuery);
+    }, 250);
+
+    return () => clearTimeout(timer);
+  }, [localQuery, setSearchQuery]);
+
   return (
     <div style={{
       background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
@@ -74,8 +88,8 @@ const HeroSection = ({ searchQuery, setSearchQuery }) => {
             <input
               type="text"
               placeholder="Search shops or products..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              value={localQuery}
+              onChange={(e) => setLocalQuery(e.target.value)}
               style={{
                 width: '100%',
                 padding: '14px 20px 14px 45px',
@@ -86,7 +100,7 @@ const HeroSection = ({ searchQuery, setSearchQuery }) => {
               }}
             />
           </div>
-          <button style={{
+          <button type="button" style={{
             padding: '14px 32px',
             background: 'white',
             border: 'none',

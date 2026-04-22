@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { FaStar, FaMapMarkerAlt, FaClock, FaShoppingCart } from 'react-icons/fa';
+import { FaStar, FaMapMarkerAlt, FaClock, FaShoppingCart, FaHeart, FaRegHeart } from 'react-icons/fa';
 import defaultShopImage from '../styles/images/default-shop.jpg';
+import DietBadge from './DietBadge';
 
-const ShopCard = ({ shop, onAddToCart }) => {
+const ShopCard = ({ shop, onAddToCart, onToggleFavorite, isFavorite = false, canFavorite = false }) => {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [showProducts, setShowProducts] = useState(false);
   const [imageSrc, setImageSrc] = useState(shop.image || defaultShopImage);
@@ -56,6 +57,32 @@ const ShopCard = ({ shop, onAddToCart }) => {
         }}>
           <FaStar style={{ color: '#FFD700' }} /> {shop.rating}
         </div>
+        {canFavorite && (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onToggleFavorite?.(shop.id);
+            }}
+            style={{
+              position: 'absolute',
+              top: '15px',
+              left: '15px',
+              width: '40px',
+              height: '40px',
+              borderRadius: '50%',
+              border: 'none',
+              background: 'rgba(255,255,255,0.95)',
+              color: isFavorite ? '#e53935' : '#666',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}
+          >
+            {isFavorite ? <FaHeart /> : <FaRegHeart />}
+          </button>
+        )}
       </div>
 
       <div style={{ padding: '20px' }}>
@@ -106,6 +133,7 @@ const ShopCard = ({ shop, onAddToCart }) => {
               >
                 <div>
                   <h4 style={{ fontSize: '14px', marginBottom: '4px' }}>{product.name}</h4>
+                  <div style={{ marginBottom: '4px' }}><DietBadge type={product.dietType} compact /></div>
                   <p style={{ color: '#667eea', fontWeight: 'bold' }}>£{product.price}</p>
                   <p style={{ fontSize: '12px', color: '#888' }}>Stock: {product.stock}</p>
                 </div>
