@@ -1,7 +1,45 @@
 import React from 'react';
-import { FaStore, FaShoppingCart, FaUser, FaSignOutAlt, FaTachometerAlt, FaClipboardList, FaBox } from 'react-icons/fa';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { FaStore, FaShoppingCart, FaUser, FaSignOutAlt, FaTachometerAlt, FaClipboardList, FaBox, FaHeart } from 'react-icons/fa';
 
-const Navbar = ({ isLoggedIn, userRole, cartCount, onCartClick, onLoginClick, onLogout, onRegisterClick, setActiveTab, activeTab }) => {
+const Navbar = ({ isLoggedIn, userRole, currentUser, cartCount, onCartClick, onLoginClick, onLogout, onRegisterClick }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isShopOwner = isLoggedIn && userRole === 'shopowner';
+  const isAdmin = isLoggedIn && userRole === 'admin';
+  const isCustomer = !isLoggedIn || userRole === 'customer';
+
+  const navButton = (path, label, icon = null) => {
+    const isActive = location.pathname === path;
+
+    return (
+      <button
+        onClick={() => navigate(path)}
+        style={{
+          padding: '8px 16px',
+          background: isActive ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
+          color: isActive ? 'white' : '#333',
+          border: 'none',
+          borderRadius: '8px',
+          cursor: 'pointer',
+          fontWeight: '500',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px'
+        }}
+      >
+        {icon}
+        {label}
+      </button>
+    );
+  };
+
+  const goHome = () => {
+    if (isShopOwner) navigate('/shop/dashboard');
+    else if (isAdmin) navigate('/admin');
+    else navigate('/');
+  };
+
   return (
     <nav style={{
       background: 'rgba(255, 255, 255, 0.98)',
@@ -18,9 +56,10 @@ const Navbar = ({ isLoggedIn, userRole, cartCount, onCartClick, onLoginClick, on
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        flexWrap: 'wrap'
+        flexWrap: 'wrap',
+        gap: '16px'
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }} onClick={() => setActiveTab('browse')}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }} onClick={goHome}>
           <div style={{
             width: '40px',
             height: '40px',
@@ -37,112 +76,58 @@ const Navbar = ({ isLoggedIn, userRole, cartCount, onCartClick, onLoginClick, on
           </span>
         </div>
 
-        <div style={{ display: 'flex', gap: '20px', alignItems: 'center', flexWrap: 'wrap' }}>
-          <button onClick={() => setActiveTab('browse')} style={{
-            padding: '8px 16px',
-            background: activeTab === 'browse' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
-            color: activeTab === 'browse' ? 'white' : '#333',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: 'pointer',
-            fontWeight: '500',
-            transition: 'all 0.3s ease'
-          }}>
-            Browse Shops
-          </button>
-          
-          <button onClick={() => setActiveTab('products')} style={{
-            padding: '8px 16px',
-            background: activeTab === 'products' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
-            color: activeTab === 'products' ? 'white' : '#333',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: 'pointer',
-            fontWeight: '500'
-          }}>
-            All Products
-          </button>
-
-          {isLoggedIn && (
+        <div style={{ display: 'flex', gap: '14px', alignItems: 'center', flexWrap: 'wrap' }}>
+          {isCustomer && (
             <>
-              <button onClick={() => setActiveTab('orders')} style={{
-                padding: '8px 16px',
-                background: activeTab === 'orders' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
-                color: activeTab === 'orders' ? 'white' : '#333',
-                border: 'none',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                fontWeight: '500',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}>
-                <FaClipboardList /> Orders
-              </button>
+              {navButton('/', 'Browse Shops')}
+              {navButton('/products', 'All Products')}
+              {isLoggedIn && navButton('/orders', 'Orders', <FaClipboardList />)}
+              {isLoggedIn && navButton('/account', 'Account', <FaHeart />)}
             </>
           )}
 
-          {isLoggedIn && userRole === 'shopowner' && (
-            <button onClick={() => setActiveTab('dashboard')} style={{
-              padding: '8px 16px',
-              background: activeTab === 'dashboard' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
-              color: activeTab === 'dashboard' ? 'white' : '#333',
-              border: 'none',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              fontWeight: '500',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}>
-              <FaTachometerAlt /> Dashboard
-            </button>
+          {isShopOwner && (
+            <>
+              {navButton('/shop/dashboard', 'Dashboard', <FaTachometerAlt />)}
+              {navButton('/shop/products', 'Manage Products', <FaBox />)}
+              {navButton('/shop/orders', 'Orders', <FaClipboardList />)}
+              {navButton('/shop/profile', 'Profile', <FaUser />)}
+            </>
           )}
 
-          {isLoggedIn && userRole === 'admin' && (
-            <button onClick={() => setActiveTab('admin')} style={{
-              padding: '8px 16px',
-              background: activeTab === 'admin' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : 'transparent',
-              color: activeTab === 'admin' ? 'white' : '#333',
+          {isAdmin && navButton('/admin', 'Admin Panel')}
+
+          {isCustomer && (
+            <button onClick={onCartClick} style={{
+              position: 'relative',
+              padding: '10px',
+              background: '#f5f5f5',
               border: 'none',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              fontWeight: '500'
+              borderRadius: '10px',
+              cursor: 'pointer'
             }}>
-              Admin Panel
+              <FaShoppingCart style={{ fontSize: '20px', color: '#667eea' }} />
+              {cartCount > 0 && (
+                <span style={{
+                  position: 'absolute',
+                  top: '-5px',
+                  right: '-5px',
+                  background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                  color: 'white',
+                  borderRadius: '50%',
+                  width: '20px',
+                  height: '20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '12px',
+                  fontWeight: 'bold'
+                }}>
+                  {cartCount}
+                </span>
+              )}
             </button>
           )}
-
-          <button onClick={onCartClick} style={{
-            position: 'relative',
-            padding: '10px',
-            background: '#f5f5f5',
-            border: 'none',
-            borderRadius: '10px',
-            cursor: 'pointer',
-            transition: 'all 0.3s ease'
-          }}>
-            <FaShoppingCart style={{ fontSize: '20px', color: '#667eea' }} />
-            {cartCount > 0 && (
-              <span style={{
-                position: 'absolute',
-                top: '-5px',
-                right: '-5px',
-                background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-                color: 'white',
-                borderRadius: '50%',
-                width: '20px',
-                height: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '12px',
-                fontWeight: 'bold'
-              }}>
-                {cartCount}
-              </span>
-            )}
-          </button>
 
           {!isLoggedIn ? (
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -183,7 +168,7 @@ const Navbar = ({ isLoggedIn, userRole, cartCount, onCartClick, onLoginClick, on
                 }}>
                   <FaUser style={{ color: 'white', fontSize: '16px' }} />
                 </div>
-                <span style={{ fontWeight: '500' }}>Guest User</span>
+                <span style={{ fontWeight: '500' }}>{currentUser?.name || 'User'}</span>
               </div>
               <button onClick={onLogout} style={{
                 padding: '8px 16px',
