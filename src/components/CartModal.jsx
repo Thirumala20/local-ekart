@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaTrash, FaPlus, FaMinus, FaShoppingBag } from 'react-icons/fa';
 
-const CartModal = ({ isOpen, onClose, cart, onUpdateQuantity, onRemove, onPlaceOrder, total }) => {
+const CartModal = ({ isOpen, onClose, cart, onUpdateQuantity, onRemove, onPlaceOrder, total, paymentMethods = [], selectedPaymentMethodId = '', onSelectPaymentMethod }) => {
   if (!isOpen) return null;
 
   return (
@@ -121,6 +121,27 @@ const CartModal = ({ isOpen, onClose, cart, onUpdateQuantity, onRemove, onPlaceO
             borderTop: '1px solid #eee',
             background: '#f9f9f9'
           }}>
+            <div style={{ marginBottom: '14px' }}>
+              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600', color: '#333' }}>Payment Method</label>
+              {paymentMethods.length > 0 ? (
+                <select
+                  value={selectedPaymentMethodId}
+                  onChange={(event) => onSelectPaymentMethod?.(event.target.value)}
+                  style={{ width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid #ddd' }}
+                >
+                  <option value="">Select payment method</option>
+                  {paymentMethods.map((method) => (
+                    <option key={method.id} value={method.id}>
+                      {method.provider} ending in {method.lastFour}{method.isDefault ? ' (Default)' : ''}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div style={{ padding: '12px', borderRadius: '10px', background: '#fff', border: '1px solid #eee', color: '#666', fontSize: '14px' }}>
+                  No saved payment methods. Add one in your account page.
+                </div>
+              )}
+            </div>
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',

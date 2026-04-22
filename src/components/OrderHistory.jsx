@@ -5,6 +5,7 @@ const OrderHistory = ({ orders }) => {
   const getStatusIcon = (status) => {
     switch(status) {
       case 'completed': return <FaCheckCircle style={{ color: '#4caf50' }} />;
+      case 'ready_to_pickup': return <FaMapMarkerAlt style={{ color: '#2196f3' }} />;
       case 'pending': return <FaClock style={{ color: '#ff9800' }} />;
       default: return <FaBox style={{ color: '#667eea' }} />;
     }
@@ -13,9 +14,15 @@ const OrderHistory = ({ orders }) => {
   const getStatusColor = (status) => {
     switch(status) {
       case 'completed': return '#4caf50';
+      case 'ready_to_pickup': return '#2196f3';
       case 'pending': return '#ff9800';
       default: return '#667eea';
     }
+  };
+
+  const getStatusLabel = (status) => {
+    if (status === 'ready_to_pickup') return 'Ready to pickup';
+    return status.charAt(0).toUpperCase() + status.slice(1);
   };
 
   return (
@@ -75,7 +82,7 @@ const OrderHistory = ({ orders }) => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   {getStatusIcon(order.status)}
                   <span style={{ color: getStatusColor(order.status), fontWeight: '500' }}>
-                    {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                    {getStatusLabel(order.status)}
                   </span>
                 </div>
               </div>
@@ -122,12 +129,12 @@ const OrderHistory = ({ orders }) => {
                   </div>
                 </div>
 
-                {order.status === 'pending' && (
+                {order.status === 'ready_to_pickup' && (
                   <button style={{
                     marginTop: '15px',
                     width: '100%',
                     padding: '10px',
-                    background: '#ff9800',
+                    background: '#2196f3',
                     border: 'none',
                     borderRadius: '8px',
                     color: 'white',
