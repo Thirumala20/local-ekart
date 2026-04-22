@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
-import { FaEnvelope, FaLock, FaUserShield, FaStore } from 'react-icons/fa';
+import { FaEnvelope, FaLock } from 'react-icons/fa';
 
 const LoginModal = ({ isOpen, onClose, onLogin, onSwitchToRegister }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('customer');
 
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onLogin(email, password, role);
+    onLogin(email, password);
   };
 
   return (
@@ -81,20 +80,6 @@ const LoginModal = ({ isOpen, onClose, onLogin, onSwitchToRegister }) => {
                 }}
                 placeholder="Enter your password"
               />
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '25px' }}>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>Login as</label>
-            <div style={{ display: 'flex', gap: '15px' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                <input type="radio" value="customer" checked={role === 'customer'} onChange={(e) => setRole(e.target.value)} />
-                <FaUserShield /> Customer
-              </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                <input type="radio" value="shopowner" checked={role === 'shopowner'} onChange={(e) => setRole(e.target.value)} />
-                <FaStore /> Shop Owner
-              </label>
             </div>
           </div>
 

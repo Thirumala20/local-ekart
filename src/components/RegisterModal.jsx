@@ -9,7 +9,8 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onSwitchToLogin }) => {
     confirmPassword: '',
     role: 'customer',
     shopName: '',
-    phone: ''
+    phone: '',
+    shopAddress: ''
   });
 
   if (!isOpen) return null;
@@ -171,23 +172,42 @@ const RegisterModal = ({ isOpen, onClose, onRegister, onSwitchToLogin }) => {
           </div>
 
           {formData.role === 'shopowner' && (
-            <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>Shop Name</label>
-              <input
-                type="text"
-                value={formData.shopName}
-                onChange={(e) => setFormData({...formData, shopName: e.target.value})}
-                required
-                style={{
-                  width: '100%',
-                  padding: '12px',
-                  border: '1px solid #ddd',
-                  borderRadius: '12px',
-                  fontSize: '14px'
-                }}
-                placeholder="Enter your shop name"
-              />
-            </div>
+            <>
+              <div style={{ marginBottom: '15px' }}>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>Shop Name</label>
+                <input
+                  type="text"
+                  value={formData.shopName}
+                  onChange={(e) => setFormData({...formData, shopName: e.target.value})}
+                  required
+                  style={{
+                    width: '100%',
+                    padding: '12px',
+                    border: '1px solid #ddd',
+                    borderRadius: '12px',
+                    fontSize: '14px'
+                  }}
+                  placeholder="Enter your shop name"
+                />
+              </div>
+
+              <div style={{ marginBottom: '20px' }}>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>Shop Address</label>
+                <input
+                  type="text"
+                  value={formData.shopAddress}
+                  onChange={(e) => setFormData({...formData, shopAddress: e.target.value})}
+                  style={{
+                    width: '100%',
+                    padding: '12px',
+                    border: '1px solid #ddd',
+                    borderRadius: '12px',
+                    fontSize: '14px'
+                  }}
+                  placeholder="Enter your shop address"
+                />
+              </div>
+            </>
           )}
 
           <button
